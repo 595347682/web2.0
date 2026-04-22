@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9432652e-f6f9-445e-b801-779123c16eb3" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/Carousel.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/Footer.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/Header.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/HeroBanner.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/LanguageSwitcher.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/Layout.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/components/WizardForm.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/context/LanguageContext.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/data/copy.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/data/formConfigs.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/data/news.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/data/reports.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/data/seminars.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/_app.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/about.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/api/leads.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/career.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/corporate.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/index.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/news/index.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/report.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/search.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/cocreate.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/consulting.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/forum.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/index.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/talent.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/seminar/tour.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/startup.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/pages/tour.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/my-site/src/styles/globals.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/untitled.iml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="CSS File" />
+        <option value="JSX File" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="customMavenHome" value="E:\tomcat\apache-maven-3.9.9-bin\apache-maven-3.9.9" />
+        <option name="localRepository" value="E:\tomcat\apache-maven-3.9.9-bin\apache-maven-3.9.9\maven-repo" />
+        <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
+        <option name="userSettingsFile" value="E:\tomcat\apache-maven-3.9.9-bin\apache-maven-3.9.9\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3CejpxkfqmKAQl63L5kG0I4inwO" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;F:/网站/web2.0/untitled/my-site/public/images/seminar&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;F:\\网站\\web2.0\\untitled\\my-site\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="F:\网站\web2.0\untitled\my-site\public\images\seminar" />
+      <recent name="F:\网站\web2.0\untitled\my-site\public" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="F:\网站\web2.0\untitled\my-site\public\images\about" />
+      <recent name="F:\网站\web2.0\untitled\my-site\public\images" />
+      <recent name="F:\网站\web2.0\untitled\my-site\public\images\seminar" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.218" />
+        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.218" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="9432652e-f6f9-445e-b801-779123c16eb3" name="更改" comment="" />
+      <created>1776753118919</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1776753118919</updated>
+      <workItem from="1776753120123" duration="25755000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
