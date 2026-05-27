@@ -1,41 +1,14 @@
+// data/copy.js
 export const copy = {
     zh: {
         // common
         home: '首页',
         about: '关于我们',
         corporate: '公司',
-        startup: '创业项目',
         news: '新闻',
         career: '职业发展',
-        seminar: '论坛',
-        report: '报告',
-        tour: '游客',
         search: '检索',
         language: '语言切换',
-
-        //Title
-        seminarTourTitle: '科技之旅',
-        seminarTourIntro1: '科技之旅栏目暂时保留，后续将围绕科技参访、企业考察、园区交流等内容进行完善。',
-        seminarTourIntro2: '如需定制相关活动，可通过 Seminar 菜单中的其他服务页面提交咨询。',
-
-        seminarCoCreateTitle: '共创日',
-        seminarCoCreateIntro1: '共创日栏目暂时保留，后续将用于联合活动、创新共建、专题交流等内容。',
-        seminarCoCreateIntro2: '如需参与合作或获取后续活动信息，请关注官网公告。',
-
-        //about
-        aboutTitle: "关于Takumi",
-        aboutDesc: "PLACEHOLDER：通过服务、创新与国际协同，持续创造企业价值。",
-        aboutTeamTitle: "我们的团队",
-        aboutTeamDesc: "PLACEHOLDER：一支致力于可靠交付与长期合作的专业团队。",
-        aboutHistoryTitle: "发展历程",
-        aboutHistoryDesc: "PLACEHOLDER：从起步到成长——塑造我们当下工作方式的关键里程碑。",
-        aboutMissionTitle: "使命",
-        aboutMissionDesc: "PLACEHOLDER：以务实的解决方案连接人与企业，以及更多机遇。",
-
-
-        // seminar general
-        seminarIndexTitle: 'Seminar',
-        seminarIndexDesc: '请选择具体服务项目。',
 
         // forum
         seminarForumTitle: '服务中关村论坛',
@@ -70,11 +43,8 @@ export const copy = {
         seminarForumFormBp: '请填写BP或公司介绍链接',
 
         // consulting
-        seminarConsultingTitle: '企业咨询',
-        seminarConsultingIntro1:
-            '我们围绕中日产业创新、市场进入、资源对接、项目孵化等方向，为企业提供定制化咨询服务。',
-        seminarConsultingIntro2:
-            '适合希望拓展日本市场、寻找日本合作伙伴、建立国际协作机制的企业与机构。',
+        seminarConsultingTitle: '国际化企业咨询',
+        seminarConsultingIntro:'致力于为中日科技创新企业提供全链路的产业咨询与资源配置服务。聚焦企业出海核心痛点，我们提供深度的战略洞察与市场情报，通过政策解读与竞品分析解决“看不清”市场的难题；精准对接日本顶尖科研源头及上下游企业，突破“找不到”资源的协同瓶颈；并提供涵盖实体落地、财税法务与品牌本土化的闭环运营支持，化解业务“落不下”的困境。我们诚邀希望拓展双边市场的企业与机构携手，共同在不确定性中锁定确定的增长机遇',
         seminarConsultingFormTitle: '咨询表单',
         seminarConsultingFormStep1Question: '您的主要咨询方向是？',
         seminarConsultingFormStep1Option1: '市场进入',
@@ -98,9 +68,8 @@ export const copy = {
         // talent
         seminarTalentTitle: '国际化人才培育',
         seminarTalentIntro1: '围绕跨文化沟通、国际商务、产业参访、海外交流等方向，提供国际化人才培育服务。',
-        seminarTalentIntro2:
-            '可用于企业团队培训、青年人才培养、海外业务拓展准备、国际项目沟通能力提升。',
-        seminarTalentFormTitle: '报名表单',
+        seminarTalentIntro2: '可用于企业团队培训、青年人才培养、海外业务拓展准备、国际项目沟通能力提升。',
+        seminarTalentFormTitle: '咨询表单',
         seminarTalentFormStep1Question: '您希望参与哪类培训？',
         seminarTalentFormStep1Option1: '跨文化沟通',
         seminarTalentFormStep1Option2: '国际商务',
@@ -116,9 +85,14 @@ export const copy = {
         seminarTalentFormPosition: '请填写您的职务',
         seminarTalentFormPhone: '请填写联系电话',
         seminarTalentFormEmail: '请填写邮箱',
-        seminarTalentFormDesc: '请简要描述培训需求'
-    },
+        seminarTalentFormDesc: '请简要描述培训需求',
 
+        // --- 隐私政策同意条款 (全局共用) ---
+        privacyConsentPrefix: '我同意北京中关村日本驻在事务所为处理本次请求而使用或处理我的个人信息，且该过程符合本',
+        privacyPolicyLink: '隐私政策',
+        privacyConsentSuffix: '的规定。',
+    },
+    
     en: {
         // common
         home: 'Home',
@@ -131,29 +105,6 @@ export const copy = {
         report: 'Report',
         tour: 'Tour',
         search: 'Search',
-
-        //title
-        seminarTourTitle: 'Technology Tour',
-        seminarTourIntro1: 'This page is temporarily reserved and will later cover technology visits, enterprise tours, and park exchanges.',
-        seminarTourIntro2: 'If you need a customized activity plan, please submit an inquiry through other Seminar service pages.',
-
-        seminarCoCreateTitle: 'Co-creation Day',
-        seminarCoCreateIntro1: 'This page is temporarily reserved and will later be used for joint events, innovation co-creation, and thematic exchanges.',
-        seminarCoCreateIntro2: 'Please follow the official website announcements for collaboration opportunities and future events.',
-
-        //about
-        aboutTitle: "About Takumi",
-        aboutDesc: "PLACEHOLDER: We build enterprise value through services, innovation, and global collaboration.",
-        aboutTeamTitle: "Our Team",
-        aboutTeamDesc: "PLACEHOLDER: A diverse group of professionals committed to reliable delivery and long-term partnerships.",
-        aboutHistoryTitle: "Our History",
-        aboutHistoryDesc: "PLACEHOLDER: From launch to growth—milestones that shape how we work today.",
-        aboutMissionTitle: "Our Mission",
-        aboutMissionDesc: "PLACEHOLDER: Deliver practical solutions that connect people, businesses, and opportunities.",
-
-        // seminar general
-        seminarIndexTitle: 'Seminar',
-        seminarIndexDesc: 'Please choose a specific service item.',
 
         // forum
         seminarForumTitle: 'Zhongguancun Forum Services',
@@ -188,11 +139,9 @@ export const copy = {
         seminarForumFormBp: 'Please enter your BP or company profile link',
 
         // consulting
-        seminarConsultingTitle: 'Corporate Consulting',
-        seminarConsultingIntro1:
-            'We provide customized consulting services for enterprises in areas such as China-Japan industrial innovation, market entry, resource matching, and project incubation.',
-        seminarConsultingIntro2:
-            'This service is suitable for enterprises and organizations looking to expand into the Japanese market, find Japanese partners, or establish international collaboration mechanisms.',
+        seminarConsultingTitle: 'Global Business Consulting',
+        seminarConsultingIntro:
+            'We are dedicated to providing full-chain industrial consulting and resource allocation services for Sino-Japanese tech innovation companies.Focusing on the core pain points of going global, we provide deep strategic insights and market intelligence—navigating the "market ambiguity" through policy analysis and competitive intelligence. We precisely connect you with Japan’s top scientific research sources and industry leaders to overcome "resource discovery" bottlenecks. Moreover, we provide closed-loop operational support covering entity establishment, tax/legal services, and brand localization, overcoming the challenges of "operational execution."We invite enterprises and institutions looking to expand in bilateral markets to join us in securing certain growth opportunities amidst uncertainty.',
         seminarConsultingFormTitle: 'Inquiry Form',
         seminarConsultingFormStep1Question: 'What is your main consulting topic?',
         seminarConsultingFormStep1Option1: 'Market entry',
@@ -235,7 +184,12 @@ export const copy = {
         seminarTalentFormPosition: 'Please enter your position',
         seminarTalentFormPhone: 'Please enter your phone number',
         seminarTalentFormEmail: 'Please enter your email',
-        seminarTalentFormDesc: 'Please briefly describe your training needs'
+        seminarTalentFormDesc: 'Please briefly describe your training needs',
+
+        // --- 隐私政策同意条款 (全局共用) ---
+        privacyConsentPrefix: 'I agree to the use or processing of my personal information by ZGC Japan for the purpose of fulfilling this request and in accordance with the ',
+        privacyPolicyLink: 'Privacy Policy',
+        privacyConsentSuffix: '.',
     },
 
     ja: {
@@ -250,31 +204,6 @@ export const copy = {
         report: 'レポート',
         tour: 'ツアー',
         search: '検索',
-
-        //title
-        seminarTourTitle: 'テクノロジーツアー',
-        seminarTourIntro1: 'このページは現在プレースホルダーであり、今後は技術視察、企業訪問、園区交流などの内容を掲載する予定です。',
-        seminarTourIntro2: '関連イベントのご相談は、Seminarメニュー内の他のサービスページからお問い合わせください。',
-
-        seminarCoCreateTitle: '共創デー',
-        seminarCoCreateIntro1: 'このページは現在プレースホルダーであり、今後は共同イベント、イノベーション共創、テーマ別交流などに利用されます。',
-        seminarCoCreateIntro2: '今後のイベント情報や協業機会については、公式サイトのお知らせをご確認ください。',
-
-        //about
-        aboutTitle: "タクミについて",
-        aboutDesc: "PLACEHOLDER: サービス、イノベーション、国際連携を通じて企業価値を創造します。",
-        aboutTeamTitle: "チーム紹介",
-        aboutTeamDesc: "PLACEHOLDER: 誠実な実行と長期的なパートナーシップにコミットする、多様な専門家集団です。",
-        aboutHistoryTitle: "沿革",
-        aboutHistoryDesc: "PLACEHOLDER: 創業から成長へ。今日の働き方を形づくるマイルストーン。",
-        aboutMissionTitle: "ミッション",
-        aboutMissionDesc: "PLACEHOLDER: 人と企業、そして機会をつなぐ実務的なソリューションを届けます。",
-
-
-
-        // seminar general
-        seminarIndexTitle: 'セミナー',
-        seminarIndexDesc: '具体的なサービスをお選びください。',
 
         // forum
         seminarForumTitle: '中関村フォーラム支援',
@@ -309,11 +238,9 @@ export const copy = {
         seminarForumFormBp: 'BPまたは会社紹介リンクをご入力ください',
 
         // consulting
-        seminarConsultingTitle: '企業コンサルティング',
-        seminarConsultingIntro1:
-            '中国・日本の産業イノベーション、市場参入、リソースマッチング、プロジェクト育成などの分野で、企業向けのカスタマイズ型コンサルティングを提供します。',
-        seminarConsultingIntro2:
-            '日本市場への進出、日本企業との提携、国際協業体制の構築を目指す企業・団体に適しています。',
+        seminarConsultingTitle: 'グローバルビジネスコンサルティング',
+        seminarConsultingIntro:
+            '当社は、中日両国の科技イノベーション企業を対象に、全リンク（一気通貫）の産業コンサルティングとリソースマッチングサービスを提供しています。企業の海外進出におけるコアな課題に焦点を当て、以下のサービスで確実な成長を支援します。市場が見えない： 深層的な戦略洞察と市場インテリジェンス（政策解説・競合分析）で解決。リソースが見つからない： 日本のトップクラスの科学技術リソースや上下流企業との精密なマッチングでボトルネックを解消。事業が落とし込めない： 法人設立、税務・法務、ブランドのローカライゼーションまで、クローズドループな運営サポートで解決。双方向市場への展開を目指す企業・機関の皆様、私たちと共に不確実性の中にある確実な成長チャンスを掴みましょう。',
         seminarConsultingFormTitle: 'お問い合わせフォーム',
         seminarConsultingFormStep1Question: '主なご相談内容は何ですか？',
         seminarConsultingFormStep1Option1: '市場参入',
@@ -356,7 +283,12 @@ export const copy = {
         seminarTalentFormPosition: '役職をご入力ください',
         seminarTalentFormPhone: '電話番号をご入力ください',
         seminarTalentFormEmail: 'メールアドレスをご入力ください',
-        seminarTalentFormDesc: '研修ニーズを簡単にご記入ください'
+        seminarTalentFormDesc: '研修ニーズを簡単にご記入ください',
+        
+        // --- 隐私政策同意条款 (全局共用) ---
+        privacyConsentPrefix: '私は、本リクエストを履行する目的で、',
+        privacyPolicyLink: 'プライバシーポリシー',
+        privacyConsentSuffix: 'に従い、北京中関村日本駐在事務所が私の個人情報を使用または処理することに同意します。',
     }
 };
 

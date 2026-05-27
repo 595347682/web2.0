@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link'; 
 import { useLanguage } from '../context/LanguageContext';
+import { copy } from '../data/copy'; 
 
 export default function WizardForm({ config, onSubmit }) {
     const { lang } = useLanguage();
@@ -51,12 +53,14 @@ export default function WizardForm({ config, onSubmit }) {
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [error, setError] = useState('');
+    const [isPrivacyAgreed, setIsPrivacyAgreed] = useState(false); 
 
     useEffect(() => {
         setAnswers(initialAnswers);
         setCurrentStep(0);
         setSubmitted(false);
         setError('');
+        setIsPrivacyAgreed(false); 
     }, [initialAnswers]);
 
     const totalSteps = steps.length;
@@ -117,6 +121,8 @@ export default function WizardForm({ config, onSubmit }) {
 
         if (step.type === 'fields') {
             return (step.fields || []).every((field) => {
+                if (field.required === false) return true;
+
                 const fieldValue = value?.[field.key];
                 if (field.type === 'file') return !!fieldValue;
                 if (field.type === 'select' && field.multiple) {
@@ -158,28 +164,44 @@ export default function WizardForm({ config, onSubmit }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!canGoNext()) return;
+        if (!canGoNext() || submitting || !isPrivacyAgreed) return;
 
         try {
             setSubmitting(true);
             setError('');
 
-            const payload = buildPayload();
+            let currentConfigKey = config?.key || config?.formType;
+            if (!currentConfigKey) {
+                const titleStr = getText(config?.title) || '';
+                if (titleStr.includes('Forum') || titleStr.includes('论坛') || titleStr.includes('フォーラム')) {
+                    currentConfigKey = 'delegation';
+                } else if (titleStr.includes('Consulting') || titleStr.includes('咨询') || titleStr.includes('コンサルティング')) {
+                    currentConfigKey = 'consulting';
+                } else if (titleStr.includes('Talent') || titleStr.includes('人才') || titleStr.includes('人材')) {
+                    currentConfigKey = 'talent';
+                } else {
+                    currentConfigKey = 'delegation'; 
+                }
+            }
 
-            const res = await fetch('/api/leads', {
+            const res = await fetch('/api/lark/submit', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify({
+                    configKey: currentConfigKey, 
+                    answers: answers             
+                })
             });
 
             if (!res.ok) {
-                throw new Error('提交失败');
+                const errorData = await res.json().catch(() => ({}));
+                throw new Error(errorData.message || '提交失败，请重试');
             }
 
             setSubmitted(true);
-            onSubmit?.(payload);
+            onSubmit?.();
         } catch (err) {
             setError(err?.message || '提交失败');
         } finally {
@@ -198,18 +220,60 @@ export default function WizardForm({ config, onSubmit }) {
 
         if (!otherSelected) return null;
 
+        // 👑 核心修复：引入全局三语匹配引擎，消灭硬编码
+        const defaultLabel = lang === 'en' ? 'Please specify' : lang === 'ja' ? '詳細をご記入ください' : '请简述';
+        const defaultPlaceholder = lang === 'en' ? 'Enter details' : lang === 'ja' ? '入力してください' : '请输入...';
+
         return (
-            <div className="wizard-other-box">
-                <label className="wizard-label">
-                    {getText(step.otherLabel) || '请简述'}
+            <div className="wizard-other-box" style={{ marginTop: '16px' }}>
+                <label className="wizard-label" style={{ fontSize: '14px', color: '#64748b', marginBottom: '8px', display: 'block' }}>
+                    {getText(step.otherLabel) || defaultLabel}
                 </label>
                 <input
                     className="wizard-input"
                     type="text"
                     value={answers[`${step.key}_other`] || ''}
-                    placeholder={getText(step.otherPlaceholder) || ''}
+                    placeholder={getText(step.otherPlaceholder) || defaultPlaceholder}
                     onChange={(e) => setValue(`${step.key}_other`, e.target.value)}
+                    style={{ padding: '12px', width: '100%', borderRadius: '8px', border: '1px solid #e2e8f0' }}
                 />
+            </div>
+        );
+    };
+
+    const renderPrivacyConsent = () => {
+        const currentCopy = copy?.[lang] || copy?.zh || {};
+        
+        return (
+            <div style={{ 
+                display: 'flex', 
+                alignItems: 'flex-start', 
+                gap: '12px', 
+                marginTop: '32px', 
+                padding: '16px',
+                backgroundColor: '#f8fafc', 
+                borderRadius: '12px',
+                border: '1px solid #e2e8f0'
+            }}>
+                <input 
+                    type="checkbox" 
+                    id="privacy-consent"
+                    checked={isPrivacyAgreed}
+                    onChange={(e) => setIsPrivacyAgreed(e.target.checked)}
+                    style={{ 
+                        marginTop: '4px',
+                        width: '16px', 
+                        height: '16px',
+                        cursor: 'pointer'
+                    }} 
+                />
+                <label htmlFor="privacy-consent" style={{ fontSize: '14px', color: '#475569', lineHeight: '1.6', cursor: 'pointer', userSelect: 'none' }}>
+                    {currentCopy.privacyConsentPrefix}
+                    <Link href="/privacy-policy" target="_blank" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'underline', margin: '0 4px' }}>
+                        {currentCopy.privacyPolicyLink}
+                    </Link>
+                    {currentCopy.privacyConsentSuffix}
+                </label>
             </div>
         );
     };
@@ -256,6 +320,8 @@ export default function WizardForm({ config, onSubmit }) {
                 <div className="wizard-fields">
                     {(step.fields || []).map((field) => {
                         const fieldValue = answers[step.key]?.[field.key] ?? '';
+                        // 👑 核心修复：下拉框占位符三语适配
+                        const defaultSelect = lang === 'en' ? 'Please select' : lang === 'ja' ? '選択してください' : '请选择';
 
                         return (
                             <div key={field.key} className="wizard-field">
@@ -275,7 +341,7 @@ export default function WizardForm({ config, onSubmit }) {
                                         onChange={(e) => setNestedValue(step.key, field.key, e.target.value)}
                                     >
                                         <option value="">
-                                            {getText(field.placeholder) || '请选择'}
+                                            {getText(field.placeholder) || defaultSelect}
                                         </option>
                                         {(field.options || []).map((opt) => (
                                             <option key={opt.value} value={opt.value}>
@@ -294,11 +360,7 @@ export default function WizardForm({ config, onSubmit }) {
                                         />
                                         {fieldValue?.name && (
                                             <div className="wizard-file-name">
-                                                {lang === 'en'
-                                                    ? 'Selected:'
-                                                    : lang === 'ja'
-                                                        ? '選択済み：'
-                                                        : '已选择：'}
+                                                {lang === 'en' ? 'Selected:' : lang === 'ja' ? '選択済み：' : '已选择：'}
                                                 {fieldValue.name}
                                             </div>
                                         )}
@@ -376,21 +438,41 @@ export default function WizardForm({ config, onSubmit }) {
                 {step.question && <p className="wizard-question">{getText(step.question)}</p>}
             </div>
 
-            <div className="wizard-body">{renderStepContent()}</div>
+            <div className="wizard-body">
+                {renderStepContent()}
+                {isLastStep && renderPrivacyConsent()}
+            </div>
 
             {error && <div className="wizard-error">{error}</div>}
 
             <div className="wizard-actions">
-                <button type="button" className="wizard-btn wizard-btn-secondary" onClick={goPrev} disabled={currentStep === 0}>
+                <button 
+                    type="button" 
+                    className="wizard-btn wizard-btn-secondary" 
+                    onClick={goPrev} 
+                    disabled={currentStep === 0}
+                    style={{ borderRadius: '10px' }}
+                >
                     {lang === 'en' ? 'Back' : lang === 'ja' ? '戻る' : '上一步'}
                 </button>
 
                 {!isLastStep ? (
-                    <button type="button" className="wizard-btn wizard-btn-primary" onClick={goNext} disabled={!canGoNext()}>
+                    <button 
+                        type="button" 
+                        className="wizard-btn wizard-btn-primary" 
+                        onClick={goNext} 
+                        disabled={!canGoNext()}
+                        style={{ borderRadius: '10px' }}
+                    >
                         {lang === 'en' ? 'Next' : lang === 'ja' ? '次へ' : '下一步'}
                     </button>
                 ) : (
-                    <button type="submit" className="wizard-btn wizard-btn-primary" disabled={!canGoNext() || submitting}>
+                    <button 
+                        type="submit" 
+                        className="wizard-btn wizard-btn-primary" 
+                        disabled={!canGoNext() || submitting || !isPrivacyAgreed}
+                        style={{ borderRadius: '12px' }}
+                    >
                         {submitting
                             ? lang === 'en'
                                 ? 'Submitting...'
